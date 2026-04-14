@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Day">
+<title>My Day</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#eceae4;
+  --text:#1a1a1a;--text2:#666;--text3:#aaa;
+  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);
+  --vital:#185FA5;--vital-bg:#E6F1FB;--vital-border:#B5D4F4;
+  --maintenance:#0F6E56;--maintenance-bg:#E1F5EE;--maintenance-border:#9FE1CB;
+  --build:#534AB7;--build-bg:#EEEDFE;--build-border:#CECBF6;
+  --flow:#854F0B;--flow-bg:#FAEEDA;--flow-border:#FAC775;
+  --recovery:#A32D2D;--recovery-bg:#FCEBEB;--recovery-border:#F7C1C1;
+  --life:#3B6D11;--life-bg:#EAF3DE;--life-border:#C0DD97;
+  --radius:12px;--radius-sm:8px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+    --text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;
+    --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.18);
+    --vital:#85B7EB;--vital-bg:#0d2340;--vital-border:#185FA5;
+    --maintenance:#5DCAA5;--maintenance-bg:#0d3326;--maintenance-border:#0F6E56;
+    --build:#AFA9EC;--build-bg:#1e1a40;--build-border:#534AB7;
+    --flow:#EF9F27;--flow-bg:#3b2a0d;--flow-border:#854F0B;
+    --recovery:#F09595;--recovery-bg:#3b1515;--recovery-border:#A32D2D;
+    --life:#97C459;--life-bg:#1a2e0a;--life-border:#3B6D11;
+  }
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;font-size:16px}
+.app{max-width:680px;margin:0 auto;padding-bottom:40px}
+
+header{padding:52px 20px 16px}
+header h1{font-size:28px;font-weight:700;letter-spacing:-0.5px}
+header p{font-size:13px;color:var(--text2);margin-top:3px}
+
+.sync-bar{display:flex;align-items:center;gap:7px;padding:9px 20px;background:var(--bg2);border-bottom:0.5px solid var(--border);font-size:12px;color:var(--text2)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--maintenance);flex-shrink:0;transition:background 0.3s}
+.dot.syncing{background:var(--flow);animation:pulse 1s infinite}
+.dot.error{background:var(--recovery)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.day-toggle{display:flex;padding:14px 20px;gap:8px}
+.day-btn{flex:1;padding:10px;font-size:14px;font-weight:600;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.15s;letter-spacing:0.2px}
+.day-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.bands{padding:0 20px}
+.band{margin-bottom:24px}
+.band-header{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--border)}
+.band-name{font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2)}
+.band-hint{font-size:11px;color:var(--text3)}
+
+.buckets-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:520px){.buckets-grid{grid-template-columns:repeat(3,1fr)}}
+
+.bucket{border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.bucket-header{padding:9px 12px;display:flex;align-items:center;gap:7px;border-bottom:0.5px solid var(--border)}
+.bucket-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bucket-name{font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase}
+.bucket-items{padding:8px}
+.activity{padding:7px 9px;border-radius:var(--radius-sm);margin-bottom:5px;cursor:pointer;transition:background 0.1s;position:relative}
+.activity:last-child{margin-bottom:0}
+.activity-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
+.activity-modes{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.mode{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;border:0.5px solid}
+.activity:hover{background:var(--bg2)}
+.activity.expanded .activity-detail{display:block}
+.activity-detail{display:none;margin-top:7px;padding-top:7px;border-top:0.5px solid var(--border)}
+.activity-detail p{font-size:12px;color:var(--text2);line-height:1.5}
+.empty-bucket{padding:10px 9px;font-size:12px;color:var(--text3);font-style:italic}
+
+.vital .bucket-header{background:var(--vital-bg)}
+.vital .bucket-dot{background:var(--vital)}
+.vital .bucket-name{color:var(--vital)}
+.vital .mode{background:var(--vital-bg);color:var(--vital);border-color:var(--vital-border)}
+
+.maintenance .bucket-header{background:var(--maintenance-bg)}
+.maintenance .bucket-dot{background:var(--maintenance)}
+.maintenance .bucket-name{color:var(--maintenance)}
+.maintenance .mode{background:var(--maintenance-bg);color:var(--maintenance);border-color:var(--maintenance-border)}
+
+.build .bucket-header{background:var(--build-bg)}
+.build .bucket-dot{background:var(--build)}
+.build .bucket-name{color:var(--build)}
+.build .mode{background:var(--build-bg);color:var(--build);border-color:var(--build-border)}
+
+.flow .bucket-header{background:var(--flow-bg)}
+.flow .bucket-dot{background:var(--flow)}
+.flow .bucket-name{color:var(--flow)}
+.flow .mode{background:var(--flow-bg);color:var(--flow);border-color:var(--flow-border)}
+
+.recovery .bucket-header{background:var(--recovery-bg)}
+.recovery .bucket-dot{background:var(--recovery)}
+.recovery .bucket-name{color:var(--recovery)}
+.recovery .mode{background:var(--recovery-bg);color:var(--recovery);border-color:var(--recovery-border)}
+
+.life .bucket-header{background:var(--life-bg)}
+.life .bucket-dot{background:var(--life)}
+.life .bucket-name{color:var(--life)}
+.life .mode{background:var(--life-bg);color:var(--life);border-color:var(--life-border)}
+
+.edit-panel{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:0.5px solid var(--border2);padding:16px 20px 32px;transform:translateY(100%);transition:transform 0.3s;z-index:50;max-width:680px;margin:0 auto}
+.edit-panel.open{transform:translateY(0)}
+.edit-panel h3{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.edit-panel h3 button{font-size:13px;color:var(--text2);background:none;border:none;cursor:pointer;font-family:inherit}
+input[type=text],textarea{width:100%;font-size:14px;padding:9px 11px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;margin-bottom:10px}
+textarea{resize:none;line-height:1.5}
+.edit-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+select{font-size:13px;padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;flex:1}
+.btn-save{width:100%;padding:12px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;font-family:inherit;margin-top:4px}
+.fab{position:fixed;bottom:28px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);border:none;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.15);z-index:40}
+
+.auth-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:40px 24px;text-align:center;gap:14px}
+.auth-screen h2{font-size:22px;font-weight:700}
+.auth-screen p{font-size:14px;color:var(--text2);max-width:300px;line-height:1.6}
+.auth-input{width:100%;max-width:340px;font-size:14px;padding:12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;text-align:center}
+.auth-btn{padding:13px 28px;font-size:15px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;font-family:inherit}
+
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:var(--radius-sm);padding:9px 18px;font-size:13px;font-weight:500;opacity:0;transition:opacity 0.2s;pointer-events:none;z-index:99;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>My Day</h1>
+    <p>A menu, not a schedule. Pick what fits.</p>
+  </header>
+
+  <div id="auth-view" style="display:none">
+    <div class="auth-screen">
+      <h2>Connect Google Drive</h2>
+      <p>Paste your Google Drive access token to save your activities across all devices.</p>
+      <input class="auth-input" type="password" id="token-input" placeholder="Paste access token...">
+      <button class="auth-btn" onclick="saveToken()">Connect</button>
+      <p style="font-size:12px;color:var(--text3);margin-top:4px">Token stored locally on this device only.</p>
+    </div>
+  </div>
+
+  <div id="main-view" style="display:none">
+    <div class="sync-bar">
+      <div class="dot" id="sync-dot"></div>
+      <span id="sync-status">Connecting...</span>
+    </div>
+
+    <div class="day-toggle">
+      <button class="day-btn active" id="btn-weekday" onclick="setDay('weekday')">Weekday</button>
+      <button class="day-btn" id="btn-weekend" onclick="setDay('weekend')">Weekend</button>
+    </div>
+
+    <div class="bands" id="bands"></div>
+  </div>
+</div>
+
+<button class="fab" onclick="openAdd()" title="Add activity">+</button>
+
+<div class="edit-panel" id="edit-panel">
+  <h3>
+    <span id="panel-title">Add activity</span>
+    <button onclick="closePanel()">Cancel</button>
+  </h3>
+  <input type="text" id="e-name" placeholder="Activity name">
+  <textarea id="e-detail" rows="2" placeholder="Optional detail — what does this involve?"></textarea>
+  <div class="edit-row">
+    <select id="e-bucket">
+      <option value="vital">Vital</option>
+      <option value="maintenance">Maintenance</option>
+      <option value="build">Build</option>
+      <option value="flow">Flow</option>
+      <option value="recovery">Recovery</option>
+      <option value="life">Life</option>
+    </select>
+    <select id="e-day">
+      <option value="both">Both days</option>
+      <option value="weekday">Weekday only</option>
+      <option value="weekend">Weekend only</option>
+    </select>
+  </div>
+  <div class="edit-row">
+    <select id="e-band">
+      <option value="postwake">Post wake</option>
+      <option value="pregym">Pre gym</option>
+      <option value="firsthalf">First half of work</option>
+      <option value="lunch">Lunch</option>
+      <option value="secondhalf">Second half of work</option>
+      <option value="decompress">Post work — decompress</option>
+      <option value="active">Post work — active</option>
+      <option value="day">Day (open)</option>
+      <option value="presleep">Pre sleep</option>
+    </select>
+  </div>
+  <div class="edit-row">
+    <input type="text" id="e-short" placeholder="Short version (e.g. 15 mins)" style="margin-bottom:0">
+    <input type="text" id="e-full" placeholder="Full version (e.g. 45 mins)" style="margin-bottom:0">
+  </div>
+  <button class="btn-save" onclick="saveActivity()">Save activity</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FILE_NAME = 'my_day_data.json';
+let activities = [];
+let fileId = null, saveTimeout = null, ready = false;
+let currentDay = 'weekday';
+let editingId = null;
+let accessToken = localStorage.getItem('myday_token') || '';
+
+const WEEKDAY_BANDS = [
+  {id:'postwake', name:'Post wake', hint:'~30 mins'},
+  {id:'pregym', name:'Pre gym', hint:'30–45 mins'},
+  {id:'firsthalf', name:'First half of work', hint:'Movement, breaks'},
+  {id:'lunch', name:'Lunch', hint:'Eat + light movement'},
+  {id:'secondhalf', name:'Second half of work', hint:'Wind down, meal prep'},
+  {id:'decompress', name:'Post work — decompress', hint:'30–45 mins'},
+  {id:'active', name:'Post work — active', hint:'Creative or physical'},
+  {id:'presleep', name:'Pre sleep', hint:'Wind down'},
+];
+const WEEKEND_BANDS = [
+  {id:'postwake', name:'Post wake', hint:'~30 mins'},
+  {id:'pregym', name:'Pre gym', hint:'Flexible'},
+  {id:'day', name:'Day', hint:'Open — pick freely'},
+  {id:'presleep', name:'Pre sleep', hint:'Wind down'},
+];
+const BUCKETS = ['vital','maintenance','build','flow','recovery','life'];
+const BUCKET_LABELS = {vital:'Vital',maintenance:'Maintenance',build:'Build',flow:'Flow',recovery:'Recovery',life:'Life'};
+
+const DEFAULT_ACTIVITIES = [
+  {id:1,name:'Red light therapy',detail:'Lumired 600 panel — full body exposure',bucket:'maintenance',band:'postwake',day:'weekday',short:'10 mins',full:'20 mins'},
+  {id:2,name:'Breathwork',detail:'Extended exhale — 4 in, 7-8 out. Sets tone for the day.',bucket:'flow',band:'postwake',day:'both',short:'5 mins',full:'15 mins'},
+  {id:3,name:'Supplements stack',detail:'Morning stack — NMN, spermidine, lion\'s mane, colostrum, C8 oil, olive oil',bucket:'recovery',band:'postwake',day:'both',short:'',full:''},
+  {id:4,name:'Gym / Hyrox training',detail:'Main session — strength or Hyrox specific work',bucket:'vital',band:'pregym',day:'both',short:'45 mins',full:'75 mins'},
+  {id:5,name:'Knee rehab',detail:'Targeted rehab work — don\'t skip this',bucket:'vital',band:'pregym',day:'both',short:'10 mins',full:'20 mins'},
+  {id:6,name:'Ancestral Sauna work',detail:'Business tasks — proposals, LEADER application, planning',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:'60 mins'},
+  {id:7,name:'Research session',detail:'One item from the queue. One only.',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:''},
+  {id:8,name:'Body movement',detail:'Walk, stretch, light movement break',bucket:'vital',band:'firsthalf',day:'weekday',short:'10 mins',full:'20 mins'},
+  {id:9,name:'Meal prep',detail:'Prep dinner early — eat no later than 5pm',bucket:'life',band:'secondhalf',day:'weekday',short:'20 mins',full:''},
+  {id:10,name:'Nurosym',detail:'Vagus nerve stimulation — pre-sleep window is highest value',bucket:'recovery',band:'presleep',day:'both',short:'',full:'30 mins'},
+  {id:11,name:'Fascia release',detail:'Foam rolling or yin yoga — slow and deliberate',bucket:'recovery',band:'presleep',day:'both',short:'10 mins',full:'25 mins'},
+  {id:12,name:'Music',detail:'Play, explore, listen deeply — no output goal',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'60 mins'},
+  {id:13,name:'Reading',detail:'Books or long-form — nothing that demands action',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'45 mins'},
+  {id:14,name:'Skin and hair care',detail:'Full routine',bucket:'maintenance',band:'postwake',day:'both',short:'',full:'10 mins'},
+  {id:15,name:'Cold exposure',detail:'Cold shower or outdoor cold',bucket:'vital',band:'postwake',day:'both',short:'2 mins',full:'5 mins'},
+  {id:16,name:'Walk outdoors',detail:'Nature, no phone, no agenda',bucket:'life',band:'day',day:'weekend',short:'30 mins',full:'60 mins'},
+  {id:17,name:'Meditation',detail:'Stillness — no guided, just presence',bucket:'flow',band:'decompress',day:'both',short:'10 mins',full:'20 mins'},
+  {id:18,name:'Social',detail:'Friends, dating, connection — protect this',bucket:'life',band:'day',day:'weekend',short:'',full:''},
+  {id:19,name:'Pelvic floor release',detail:'Reverse kegels, breath-directed release — 5 sec inhale/exhale, 10-15 reps',bucket:'maintenance',band:'presleep',day:'both',short:'10 mins',full:''},
+  {id:20,name:'Breakfast',detail:'Protein-led, no rush',bucket:'life',band:'postwake',day:'both',short:'',full:''},
+];
+
+function init() {
+  if (accessToken) {
+    document.getElementById('auth-view').style.display = 'none';
+    document.getElementById('main-view').style.display = 'block';
+    findOrCreateFile();
+  } else {
+    document.getElementById('auth-view').style.display = 'block';
+    document.getElementById('main-view').style.display = 'none';
+  }
+}
+
+function saveToken() {
+  const t = document.getElementById('token-input').value.trim();
+  if (!t) return;
+  accessToken = t;
+  localStorage.setItem('myday_token', t);
+  document.getElementById('auth-view').style.display = 'none';
+  document.getElementById('main-view').style.display = 'block';
+  findOrCreateFile();
+}
+
+function setSyncStatus(state, msg) {
+  document.getElementById('sync-dot').className = 'dot' + (state==='syncing'?' syncing':state==='error'?' error':'');
+  document.getElementById('sync-status').textContent = msg;
+}
+
+async function driveRequest(method, path, body, params) {
+  const url = new URL('https://www.googleapis.com' + path);
+  if (params) Object.entries(params).forEach(([k,v]) => url.searchParams.set(k,v));
+  const opts = {method, headers: {Authorization:'Bearer '+accessToken}};
+  if (body && typeof body === 'string') { opts.headers['Content-Type']='application/json'; opts.body=body; }
+  else if (body instanceof FormData) { opts.body=body; }
+  const res = await fetch(url.toString(), opts);
+  if (res.status === 401) { setSyncStatus('error','Token expired — reconnect'); localStorage.removeItem('myday_token'); return null; }
+  if (!res.ok) throw new Error('Drive error '+res.status);
+  if (res.status === 204) return {};
+  return res.json();
+}
+
+async function findOrCreateFile() {
+  setSyncStatus('syncing','Looking for your data...');
+  try {
+    const res = await driveRequest('GET','/drive/v3/files',null,{q:`name='${FILE_NAME}' and trashed=false`,spaces:'drive',fields:'files(id,name)'});
+    if (!res) return;
+    if (res.files && res.files.length > 0) { fileId=res.files[0].id; await loadFromDrive(); }
+    else { await createFile(); }
+  } catch(e) { setSyncStatus('error','Connection failed'); }
+}
+
+async function createFile() {
+  setSyncStatus('syncing','Setting up your day...');
+  try {
+    activities = DEFAULT_ACTIVITIES.map(a => ({...a}));
+    const content = JSON.stringify({activities});
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify({name:FILE_NAME,mimeType:'application/json'})],{type:'application/json'}));
+    form.append('file', new Blob([content],{type:'application/json'}));
+    const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+accessToken},body:form});
+    const data = await res.json();
+    fileId = data.id;
+    ready = true;
+    setSyncStatus('ok','Ready');
+    render();
+  } catch(e) { setSyncStatus('error','Setup failed'); }
+}
+
+async function loadFromDrive() {
+  setSyncStatus('syncing','Loading...');
+  try {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,{headers:{Authorization:'Bearer '+accessToken}});
+    const data = await res.json();
+    activities = data.activities && data.activities.length > 0 ? data.activities : DEFAULT_ACTIVITIES.map(a=>({...a}));
+    ready = true;
+    setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}));
+    render();
+  } catch(e) { setSyncStatus('error','Load failed'); }
+}
+
+async function saveToDrive() {
+  if (!fileId||!ready) return;
+  setSyncStatus('syncing','Saving...');
+  try {
+    await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,{method:'PATCH',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({activities})});
+    setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}));
+  } catch(e) { setSyncStatus('error','Save failed'); }
+}
+
+function scheduleSave() { clearTimeout(saveTimeout); saveTimeout=setTimeout(saveToDrive,1000); }
+
+function setDay(d) {
+  currentDay = d;
+  document.getElementById('btn-weekday').classList.toggle('active',d==='weekday');
+  document.getElementById('btn-weekend').classList.toggle('active',d==='weekend');
+  render();
+}
+
+function render() {
+  const bands = currentDay==='weekday' ? WEEKDAY_BANDS : WEEKEND_BANDS;
+  const container = document.getElementById('bands');
+  container.innerHTML = bands.map(band => {
+    const bandActivities = activities.filter(a => a.band===band.id && (a.day==='both'||(a.day==='weekday'&&currentDay==='weekday')||(a.day==='weekend'&&currentDay==='weekend')));
+    const byBucket = {};
+    BUCKETS.forEach(b => { byBucket[b] = bandActivities.filter(a=>a.bucket===b); });
+    const hasAny = bandActivities.length > 0;
+    const bucketsHTML = BUCKETS.map(b => {
+      const acts = byBucket[b];
+      if (!acts.length) return '';
+      return `<div class="bucket ${b}">
+        <div class="bucket-header">
+          <div class="bucket-dot"></div>
+          <div class="bucket-name">${BUCKET_LABELS[b]}</div>
+        </div>
+        <div class="bucket-items">
+          ${acts.map(a => `
+            <div class="activity" onclick="toggleActivity(${a.id})" id="act-${a.id}">
+              <div class="activity-name">${esc(a.name)}</div>
+              ${(a.short||a.full)?`<div class="activity-modes">
+                ${a.short?`<span class="mode">${esc(a.short)}</span>`:''}
+                ${a.full?`<span class="mode">${esc(a.full)}</span>`:''}
+              </div>`:''}
+              ${a.detail?`<div class="activity-detail"><p>${esc(a.detail)}</p><div style="margin-top:8px;display:flex;gap:6px"><button onclick="event.stopPropagation();openEdit(${a.id})" style="font-size:11px;padding:4px 10px;border:0.5px solid var(--border2);border-radius:20px;background:transparent;color:var(--text2);cursor:pointer;font-family:inherit">Edit</button><button onclick="event.stopPropagation();deleteActivity(${a.id})" style="font-size:11px;padding:4px 10px;border:0.5px solid var(--border2);border-radius:20px;background:transparent;color:var(--recovery);cursor:pointer;font-family:inherit">Remove</button></div></div>`:''}
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="band">
+      <div class="band-header">
+        <span class="band-name">${band.name}</span>
+        <span class="band-hint">${band.hint}</span>
+      </div>
+      <div class="buckets-grid">${hasAny ? bucketsHTML : '<p style="font-size:13px;color:var(--text3);padding:4px 0">Nothing here yet — add activities with +</p>'}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleActivity(id) {
+  const el = document.getElementById('act-'+id);
+  if (!el) return;
+  el.classList.toggle('expanded');
+}
+
+function openAdd() {
+  editingId = null;
+  document.getElementById('panel-title').textContent = 'Add activity';
+  document.getElementById('e-name').value = '';
+  document.getElementById('e-detail').value = '';
+  document.getElementById('e-short').value = '';
+  document.getElementById('e-full').value = '';
+  document.getElementById('e-bucket').value = 'vital';
+  document.getElementById('e-day').value = 'both';
+  document.getElementById('e-band').value = 'postwake';
+  document.getElementById('edit-panel').classList.add('open');
+}
+
+function openEdit(id) {
+  const a = activities.find(x=>x.id===id);
+  if (!a) return;
+  editingId = id;
+  document.getElementById('panel-title').textContent = 'Edit activity';
+  document.getElementById('e-name').value = a.name;
+  document.getElementById('e-detail').value = a.detail||'';
+  document.getElementById('e-short').value = a.short||'';
+  document.getElementById('e-full').value = a.full||'';
+  document.getElementById('e-bucket').value = a.bucket;
+  document.getElementById('e-day').value = a.day;
+  document.getElementById('e-band').value = a.band;
+  document.getElementById('edit-panel').classList.add('open');
+}
+
+function closePanel() { document.getElementById('edit-panel').classList.remove('open'); }
+
+function saveActivity() {
+  const name = document.getElementById('e-name').value.trim();
+  if (!name) return;
+  const data = {
+    name, detail:document.getElementById('e-detail').value.trim(),
+    bucket:document.getElementById('e-bucket').value,
+    day:document.getElementById('e-day').value,
+    band:document.getElementById('e-band').value,
+    short:document.getElementById('e-short').value.trim(),
+    full:document.getElementById('e-full').value.trim()
+  };
+  if (editingId) {
+    const idx = activities.findIndex(a=>a.id===editingId);
+    if (idx>-1) activities[idx] = {...activities[idx],...data};
+  } else {
+    activities.push({id:Date.now(),...data});
+  }
+  closePanel();
+  render();
+  showToast(editingId?'Updated':'Added');
+  scheduleSave();
+}
+
+function deleteActivity(id) {
+  activities = activities.filter(a=>a.id!==id);
+  render();
+  showToast('Removed');
+  scheduleSave();
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+
+init();
+</script>
+</body>
+</html>
