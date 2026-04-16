@@ -35,431 +35,383 @@
   }
 }
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;font-size:16px}
-.app{max-width:680px;margin:0 auto;padding-bottom:40px}
-
+.app{max-width:680px;margin:0 auto;padding-bottom:80px}
 header{padding:52px 20px 16px}
 header h1{font-size:28px;font-weight:700;letter-spacing:-0.5px}
 header p{font-size:13px;color:var(--text2);margin-top:3px}
-
 .sync-bar{display:flex;align-items:center;gap:7px;padding:9px 20px;background:var(--bg2);border-bottom:0.5px solid var(--border);font-size:12px;color:var(--text2)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--maintenance);flex-shrink:0;transition:background 0.3s}
 .dot.syncing{background:var(--flow);animation:pulse 1s infinite}
 .dot.error{background:var(--recovery)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-
 .day-toggle{display:flex;padding:14px 20px;gap:8px}
-.day-btn{flex:1;padding:10px;font-size:14px;font-weight:600;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.15s;letter-spacing:0.2px}
+.day-btn{flex:1;padding:10px;font-size:14px;font-weight:600;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.15s}
 .day-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
-
 .bands{padding:0 20px}
 .band{margin-bottom:24px}
 .band-header{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--border)}
 .band-name{font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2)}
 .band-hint{font-size:11px;color:var(--text3)}
-
 .buckets-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:520px){.buckets-grid{grid-template-columns:repeat(3,1fr)}}
-
 .bucket{border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .bucket-header{padding:9px 12px;display:flex;align-items:center;gap:7px;border-bottom:0.5px solid var(--border)}
 .bucket-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .bucket-name{font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase}
 .bucket-items{padding:8px}
-.activity{padding:7px 9px;border-radius:var(--radius-sm);margin-bottom:5px;cursor:pointer;transition:background 0.1s;position:relative}
+.activity{padding:8px 9px;border-radius:var(--radius-sm);margin-bottom:5px;cursor:pointer;transition:background 0.1s;border:0.5px solid transparent}
 .activity:last-child{margin-bottom:0}
+.activity:hover,.activity.expanded{background:var(--bg2);border-color:var(--border)}
 .activity-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
 .activity-modes{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
 .mode{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;border:0.5px solid}
-.activity:hover{background:var(--bg2)}
-.activity.expanded .activity-detail{display:block}
-.activity-detail{display:none;margin-top:7px;padding-top:7px;border-top:0.5px solid var(--border)}
-.activity-detail p{font-size:12px;color:var(--text2);line-height:1.5}
-.empty-bucket{padding:10px 9px;font-size:12px;color:var(--text3);font-style:italic}
-
-.vital .bucket-header{background:var(--vital-bg)}
-.vital .bucket-dot{background:var(--vital)}
-.vital .bucket-name{color:var(--vital)}
-.vital .mode{background:var(--vital-bg);color:var(--vital);border-color:var(--vital-border)}
-
-.maintenance .bucket-header{background:var(--maintenance-bg)}
-.maintenance .bucket-dot{background:var(--maintenance)}
-.maintenance .bucket-name{color:var(--maintenance)}
-.maintenance .mode{background:var(--maintenance-bg);color:var(--maintenance);border-color:var(--maintenance-border)}
-
-.build .bucket-header{background:var(--build-bg)}
-.build .bucket-dot{background:var(--build)}
-.build .bucket-name{color:var(--build)}
-.build .mode{background:var(--build-bg);color:var(--build);border-color:var(--build-border)}
-
-.flow .bucket-header{background:var(--flow-bg)}
-.flow .bucket-dot{background:var(--flow)}
-.flow .bucket-name{color:var(--flow)}
-.flow .mode{background:var(--flow-bg);color:var(--flow);border-color:var(--flow-border)}
-
-.recovery .bucket-header{background:var(--recovery-bg)}
-.recovery .bucket-dot{background:var(--recovery)}
-.recovery .bucket-name{color:var(--recovery)}
-.recovery .mode{background:var(--recovery-bg);color:var(--recovery);border-color:var(--recovery-border)}
-
-.life .bucket-header{background:var(--life-bg)}
-.life .bucket-dot{background:var(--life)}
-.life .bucket-name{color:var(--life)}
-.life .mode{background:var(--life-bg);color:var(--life);border-color:var(--life-border)}
-
-.edit-panel{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:0.5px solid var(--border2);padding:16px 20px 32px;transform:translateY(100%);transition:transform 0.3s;z-index:50;max-width:680px;margin:0 auto}
+.vital .bucket-header{background:var(--vital-bg)}.vital .bucket-dot{background:var(--vital)}.vital .bucket-name{color:var(--vital)}.vital .mode,.vital .mode-pill{background:var(--vital-bg);color:var(--vital);border-color:var(--vital-border)}
+.maintenance .bucket-header{background:var(--maintenance-bg)}.maintenance .bucket-dot{background:var(--maintenance)}.maintenance .bucket-name{color:var(--maintenance)}.maintenance .mode,.maintenance .mode-pill{background:var(--maintenance-bg);color:var(--maintenance);border-color:var(--maintenance-border)}
+.build .bucket-header{background:var(--build-bg)}.build .bucket-dot{background:var(--build)}.build .bucket-name{color:var(--build)}.build .mode,.build .mode-pill{background:var(--build-bg);color:var(--build);border-color:var(--build-border)}
+.flow .bucket-header{background:var(--flow-bg)}.flow .bucket-dot{background:var(--flow)}.flow .bucket-name{color:var(--flow)}.flow .mode,.flow .mode-pill{background:var(--flow-bg);color:var(--flow);border-color:var(--flow-border)}
+.recovery .bucket-header{background:var(--recovery-bg)}.recovery .bucket-dot{background:var(--recovery)}.recovery .bucket-name{color:var(--recovery)}.recovery .mode,.recovery .mode-pill{background:var(--recovery-bg);color:var(--recovery);border-color:var(--recovery-border)}
+.life .bucket-header{background:var(--life-bg)}.life .bucket-dot{background:var(--life)}.life .bucket-name{color:var(--life)}.life .mode,.life .mode-pill{background:var(--life-bg);color:var(--life);border-color:var(--life-border)}
+.detail-overlay{position:fixed;inset:0;background:var(--bg);z-index:60;transform:translateY(100%);transition:transform 0.3s;overflow-y:auto}
+.detail-overlay.open{transform:translateY(0)}
+.detail-header{display:flex;justify-content:space-between;align-items:center;padding:52px 20px 16px;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:var(--bg)}
+.detail-header h2{font-size:18px;font-weight:700;flex:1;margin-right:12px;line-height:1.3}
+.close-btn{padding:8px 16px;font-size:13px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;flex-shrink:0}
+.detail-body{padding:20px}
+.detail-section{margin-bottom:24px}
+.detail-label{font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.detail-content{font-size:15px;color:var(--text);line-height:1.6}
+.detail-step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.detail-step:last-child{border-bottom:none}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);flex-shrink:0;margin-top:1px}
+.step-content{font-size:14px;color:var(--text);line-height:1.5;flex:1}
+.modes-row{display:flex;gap:8px;flex-wrap:wrap}
+.mode-pill{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;border:0.5px solid}
+.edit-panel{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:0.5px solid var(--border2);padding:16px 20px 40px;transform:translateY(100%);transition:transform 0.3s;z-index:70;max-width:680px;margin:0 auto;max-height:90vh;overflow-y:auto}
 .edit-panel.open{transform:translateY(0)}
-.edit-panel h3{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
-.edit-panel h3 button{font-size:13px;color:var(--text2);background:none;border:none;cursor:pointer;font-family:inherit}
-input[type=text],textarea{width:100%;font-size:14px;padding:9px 11px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;margin-bottom:10px}
+.edit-panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.edit-panel-header h3{font-size:16px;font-weight:600}
+.edit-panel-header button{font-size:13px;color:var(--text2);background:none;border:none;cursor:pointer;font-family:inherit}
+.field-label{font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text3);margin-bottom:6px;margin-top:14px}
+input[type=text],textarea,select{width:100%;font-size:14px;padding:10px 12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;-webkit-appearance:none}
 textarea{resize:none;line-height:1.5}
-.edit-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-select{font-size:13px;padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;flex:1}
-.btn-save{width:100%;padding:12px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;font-family:inherit;margin-top:4px}
-.fab{position:fixed;bottom:28px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);border:none;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.15);z-index:40}
-
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0}
+.btn-save{width:100%;padding:13px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;font-family:inherit;margin-top:16px}
+.fab{position:fixed;bottom:28px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:40}
 .auth-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:40px 24px;text-align:center;gap:14px}
 .auth-screen h2{font-size:22px;font-weight:700}
 .auth-screen p{font-size:14px;color:var(--text2);max-width:300px;line-height:1.6}
 .auth-input{width:100%;max-width:340px;font-size:14px;padding:12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;outline:none;text-align:center}
 .auth-btn{padding:13px 28px;font-size:15px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--text);color:var(--bg);cursor:pointer;font-family:inherit}
-
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:var(--radius-sm);padding:9px 18px;font-size:13px;font-weight:500;opacity:0;transition:opacity 0.2s;pointer-events:none;z-index:99;white-space:nowrap}
 .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <h1>My Day</h1>
-    <p>A menu, not a schedule. Pick what fits.</p>
-  </header>
-
+  <header><h1>My Day</h1><p>A menu, not a schedule. Pick what fits.</p></header>
   <div id="auth-view" style="display:none">
     <div class="auth-screen">
       <h2>Connect Google Drive</h2>
-      <p>Paste your Google Drive access token to save your activities across all devices.</p>
+      <p>Paste your Google Drive access token to sync your playbook across all devices.</p>
       <input class="auth-input" type="password" id="token-input" placeholder="Paste access token...">
       <button class="auth-btn" onclick="saveToken()">Connect</button>
       <p style="font-size:12px;color:var(--text3);margin-top:4px">Token stored locally on this device only.</p>
     </div>
   </div>
-
   <div id="main-view" style="display:none">
-    <div class="sync-bar">
-      <div class="dot" id="sync-dot"></div>
-      <span id="sync-status">Connecting...</span>
-    </div>
-
+    <div class="sync-bar"><div class="dot" id="sync-dot"></div><span id="sync-status">Connecting...</span></div>
     <div class="day-toggle">
       <button class="day-btn active" id="btn-weekday" onclick="setDay('weekday')">Weekday</button>
       <button class="day-btn" id="btn-weekend" onclick="setDay('weekend')">Weekend</button>
     </div>
-
     <div class="bands" id="bands"></div>
   </div>
 </div>
 
-<button class="fab" onclick="openAdd()" title="Add activity">+</button>
-
-<div class="edit-panel" id="edit-panel">
-  <h3>
-    <span id="panel-title">Add activity</span>
-    <button onclick="closePanel()">Cancel</button>
-  </h3>
-  <input type="text" id="e-name" placeholder="Activity name">
-  <textarea id="e-detail" rows="2" placeholder="Optional detail — what does this involve?"></textarea>
-  <div class="edit-row">
-    <select id="e-bucket">
-      <option value="vital">Vital</option>
-      <option value="maintenance">Maintenance</option>
-      <option value="build">Build</option>
-      <option value="flow">Flow</option>
-      <option value="recovery">Recovery</option>
-      <option value="life">Life</option>
-    </select>
-    <select id="e-day">
-      <option value="both">Both days</option>
-      <option value="weekday">Weekday only</option>
-      <option value="weekend">Weekend only</option>
-    </select>
+<div class="detail-overlay" id="detail-overlay">
+  <div class="detail-header">
+    <h2 id="detail-name"></h2>
+    <button class="close-btn" onclick="closeDetail()">Close</button>
   </div>
-  <div class="edit-row">
-    <select id="e-band">
-      <option value="postwake">Post wake</option>
-      <option value="pregym">Pre gym</option>
-      <option value="firsthalf">First half of work</option>
-      <option value="lunch">Lunch</option>
-      <option value="secondhalf">Second half of work</option>
-      <option value="decompress">Post work — decompress</option>
-      <option value="active">Post work — active</option>
-      <option value="day">Day (open)</option>
-      <option value="presleep">Pre sleep</option>
-    </select>
-  </div>
-  <div class="edit-row">
-    <input type="text" id="e-short" placeholder="Short version (e.g. 15 mins)" style="margin-bottom:0">
-    <input type="text" id="e-full" placeholder="Full version (e.g. 45 mins)" style="margin-bottom:0">
-  </div>
-  <button class="btn-save" onclick="saveActivity()">Save activity</button>
+  <div class="detail-body" id="detail-body"></div>
 </div>
 
+<div class="edit-panel" id="edit-panel">
+  <div class="edit-panel-header">
+    <h3 id="panel-title">Add activity</h3>
+    <button onclick="closePanel()">Cancel</button>
+  </div>
+  <div class="field-label">Activity name</div>
+  <input type="text" id="e-name" placeholder="e.g. Morning breathwork">
+  <div class="field-label">Detail</div>
+  <textarea id="e-detail" rows="2" placeholder="What does this involve?"></textarea>
+  <div class="field-label">Steps / Notes (one per line)</div>
+  <textarea id="e-steps" rows="5" placeholder="Step 1&#10;Step 2&#10;Step 3..."></textarea>
+  <div class="two-col" style="margin-top:14px">
+    <div><div class="field-label" style="margin-top:0">Bucket</div>
+    <select id="e-bucket"><option value="vital">Vital</option><option value="maintenance">Maintenance</option><option value="build">Build</option><option value="flow">Flow</option><option value="recovery">Recovery</option><option value="life">Life</option></select></div>
+    <div><div class="field-label" style="margin-top:0">Day type</div>
+    <select id="e-day"><option value="both">Both</option><option value="weekday">Weekday only</option><option value="weekend">Weekend only</option></select></div>
+  </div>
+  <div class="field-label">Time band</div>
+  <select id="e-band">
+    <option value="postwake">Post wake</option>
+    <option value="pregym">Pre gym</option>
+    <option value="gym">Gym</option>
+    <option value="postgym">Post gym</option>
+    <option value="firsthalf">First half of work</option>
+    <option value="lunch">Lunch</option>
+    <option value="secondhalf">Second half of work</option>
+    <option value="decompress">Post work — decompress</option>
+    <option value="active">Post work — active</option>
+    <option value="day">Day (open)</option>
+    <option value="presleep">Pre sleep</option>
+  </select>
+  <div class="two-col" style="margin-top:0">
+    <div><div class="field-label">Short mode</div><input type="text" id="e-short" placeholder="e.g. 15 mins"></div>
+    <div><div class="field-label">Full mode</div><input type="text" id="e-full" placeholder="e.g. 45 mins"></div>
+  </div>
+  <button class="btn-save" onclick="saveActivity()">Save</button>
+</div>
+
+<button class="fab" onclick="openAdd()">+</button>
 <div class="toast" id="toast"></div>
 
 <script>
-const FILE_NAME = 'my_day_data.json';
-let activities = [];
-let fileId = null, saveTimeout = null, ready = false;
-let currentDay = 'weekday';
-let editingId = null;
-let accessToken = localStorage.getItem('myday_token') || '';
+const FILE_NAME='my_day_data_v3.json';
+let activities=[],fileId=null,saveTimeout=null,ready=false,currentDay='weekday',editingId=null;
+let accessToken=localStorage.getItem('myday_token')||'';
 
-const WEEKDAY_BANDS = [
-  {id:'postwake', name:'Post wake', hint:'~30 mins'},
-  {id:'pregym', name:'Pre gym', hint:'30–45 mins'},
-  {id:'firsthalf', name:'First half of work', hint:'Movement, breaks'},
-  {id:'lunch', name:'Lunch', hint:'Eat + light movement'},
-  {id:'secondhalf', name:'Second half of work', hint:'Wind down, meal prep'},
-  {id:'decompress', name:'Post work — decompress', hint:'30–45 mins'},
-  {id:'active', name:'Post work — active', hint:'Creative or physical'},
-  {id:'presleep', name:'Pre sleep', hint:'Wind down'},
+const WEEKDAY_BANDS=[
+  {id:'postwake',name:'Post wake',hint:'~30 mins'},
+  {id:'pregym',name:'Pre gym',hint:'Focused work + prep'},
+  {id:'gym',name:'Gym',hint:'60–75 mins'},
+  {id:'postgym',name:'Post gym',hint:'Recovery + nutrition'},
+  {id:'firsthalf',name:'First half of work',hint:'Movement, breaks'},
+  {id:'lunch',name:'Lunch',hint:'Eat + move'},
+  {id:'secondhalf',name:'Second half of work',hint:'Wind down, meal prep'},
+  {id:'decompress',name:'Post work — decompress',hint:'30–45 mins'},
+  {id:'active',name:'Post work — active',hint:'Creative or physical'},
+  {id:'presleep',name:'Pre sleep',hint:'Wind down'},
 ];
-const WEEKEND_BANDS = [
-  {id:'postwake', name:'Post wake', hint:'~30 mins'},
-  {id:'pregym', name:'Pre gym', hint:'Flexible'},
-  {id:'day', name:'Day', hint:'Open — pick freely'},
-  {id:'presleep', name:'Pre sleep', hint:'Wind down'},
+const WEEKEND_BANDS=[
+  {id:'postwake',name:'Post wake',hint:'~30 mins'},
+  {id:'pregym',name:'Pre gym',hint:'Flexible'},
+  {id:'gym',name:'Gym',hint:'When it happens'},
+  {id:'postgym',name:'Post gym',hint:'Recovery + nutrition'},
+  {id:'day',name:'Day',hint:'Open — pick freely'},
+  {id:'presleep',name:'Pre sleep',hint:'Wind down'},
 ];
-const BUCKETS = ['vital','maintenance','build','flow','recovery','life'];
-const BUCKET_LABELS = {vital:'Vital',maintenance:'Maintenance',build:'Build',flow:'Flow',recovery:'Recovery',life:'Life'};
+const BUCKETS=['vital','maintenance','build','flow','recovery','life'];
+const BUCKET_LABELS={vital:'Vital',maintenance:'Maintenance',build:'Build',flow:'Flow',recovery:'Recovery',life:'Life'};
 
-const DEFAULT_ACTIVITIES = [
-  {id:1,name:'Red light therapy',detail:'Lumired 600 panel — full body exposure',bucket:'maintenance',band:'postwake',day:'weekday',short:'10 mins',full:'20 mins'},
-  {id:2,name:'Breathwork',detail:'Extended exhale — 4 in, 7-8 out. Sets tone for the day.',bucket:'flow',band:'postwake',day:'both',short:'5 mins',full:'15 mins'},
-  {id:3,name:'Supplements stack',detail:'Morning stack — NMN, spermidine, lion\'s mane, colostrum, C8 oil, olive oil',bucket:'recovery',band:'postwake',day:'both',short:'',full:''},
-  {id:4,name:'Gym / Hyrox training',detail:'Main session — strength or Hyrox specific work',bucket:'vital',band:'pregym',day:'both',short:'45 mins',full:'75 mins'},
-  {id:5,name:'Knee rehab',detail:'Targeted rehab work — don\'t skip this',bucket:'vital',band:'pregym',day:'both',short:'10 mins',full:'20 mins'},
-  {id:6,name:'Ancestral Sauna work',detail:'Business tasks — proposals, LEADER application, planning',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:'60 mins'},
-  {id:7,name:'Research session',detail:'One item from the queue. One only.',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:''},
-  {id:8,name:'Body movement',detail:'Walk, stretch, light movement break',bucket:'vital',band:'firsthalf',day:'weekday',short:'10 mins',full:'20 mins'},
-  {id:9,name:'Meal prep',detail:'Prep dinner early — eat no later than 5pm',bucket:'life',band:'secondhalf',day:'weekday',short:'20 mins',full:''},
-  {id:10,name:'Nurosym',detail:'Vagus nerve stimulation — pre-sleep window is highest value',bucket:'recovery',band:'presleep',day:'both',short:'',full:'30 mins'},
-  {id:11,name:'Fascia release',detail:'Foam rolling or yin yoga — slow and deliberate',bucket:'recovery',band:'presleep',day:'both',short:'10 mins',full:'25 mins'},
-  {id:12,name:'Music',detail:'Play, explore, listen deeply — no output goal',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'60 mins'},
-  {id:13,name:'Reading',detail:'Books or long-form — nothing that demands action',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'45 mins'},
-  {id:14,name:'Skin and hair care',detail:'Full routine',bucket:'maintenance',band:'postwake',day:'both',short:'',full:'10 mins'},
-  {id:15,name:'Cold exposure',detail:'Cold shower or outdoor cold',bucket:'vital',band:'postwake',day:'both',short:'2 mins',full:'5 mins'},
-  {id:16,name:'Walk outdoors',detail:'Nature, no phone, no agenda',bucket:'life',band:'day',day:'weekend',short:'30 mins',full:'60 mins'},
-  {id:17,name:'Meditation',detail:'Stillness — no guided, just presence',bucket:'flow',band:'decompress',day:'both',short:'10 mins',full:'20 mins'},
-  {id:18,name:'Social',detail:'Friends, dating, connection — protect this',bucket:'life',band:'day',day:'weekend',short:'',full:''},
-  {id:19,name:'Pelvic floor release',detail:'Reverse kegels, breath-directed release — 5 sec inhale/exhale, 10-15 reps',bucket:'maintenance',band:'presleep',day:'both',short:'10 mins',full:''},
-  {id:20,name:'Breakfast',detail:'Protein-led, no rush',bucket:'life',band:'postwake',day:'both',short:'',full:''},
+const DEFAULT_ACTIVITIES=[
+  // POST WAKE
+  {id:1,name:'Breathwork — WHM lite + coherence',detail:'Morning activation sequence. Only time band where sympathetic activation is appropriate. Before food, before phone.',bucket:'vital',band:'postwake',day:'both',short:'5 mins',full:'',steps:['WHM lite — 20 slow full inhales through nose, belly first then chest','Exhale passively — let it fall, don\'t push','After round 2: exhale fully, hold empty 10–15 sec only','Inhale fully, hold 10 sec, release. Two rounds maximum.','If tingling in hands/face — slow the inhale rate, going too fast','Coherence bridge immediately after — inhale 5.5 sec, exhale 5.5 sec','2 min coherence = ~11 cycles. Prevents carrying SNS activation into the morning','JNA note: never push to lightheadedness. Keep it genuinely lite.']},
+  {id:2,name:'Red light therapy',detail:'Lumired 600 panel — full body and scalp. Stack massage immediately before RLT on hair days.',bucket:'maintenance',band:'postwake',day:'both',short:'10 mins',full:'20 mins',steps:['Set up Lumired 600 panel at 6–12 inches distance','Expose as much skin as possible — no sunscreen or lotions','Dry hair only — wet hair blocks significantly more photons','Part hair into 2–3 sections for scalp coverage','Shift position at 5-min mark for even coverage','On hair days: scalp massage immediately before — blood flow priming improves photon uptake']},
+  {id:3,name:'Supplements — morning stack',detail:'Full morning protocol. Fasted window, carb-dominant. No fat supplements here — Randle cycle logic applies.',bucket:'recovery',band:'postwake',day:'both',short:'',full:'',steps:['Electrolyte blend first — Baja Salt + Potassium Citrate + Mag Bisglycinate powder + Ocean Minerals in 500ml water','Hydrogen water — fasted, oxidative stress reduction highest value here','ACV — 1–2 tbsp diluted in water, before first food','NMN sublingual — 250–500mg, hold under tongue 2–3 min, fasted. 5 days on, 2 off','Methylene Blue — 1–2 drops (Meraki or Lifeblud, alternate days, not both). Morning only, 3–4x per week. Do not combine with Saffron on same day','Mastic Gum — 1g before first food, most effective on empty stomach']},
+  {id:4,name:'Skin and hair care — morning',detail:'Morning face routine. Minimal. One product at a time.',bucket:'maintenance',band:'postwake',day:'both',short:'5 mins',full:'10 mins',steps:['Rinse face with cool water','Apply balm to damp skin — thin layer only','Zinc sunscreen if sun exposure planned','Rule: never stack products. One thing, done well.']},
+  {id:5,name:'Cold exposure',detail:'Cold shower — morning only, never evening. Morning cold is SNS-activating; evening disrupts sleep.',bucket:'vital',band:'postwake',day:'both',short:'2 mins',full:'5 mins',steps:['End shower with cold only','Build duration gradually','Breathe slowly and deliberately throughout','Never in the evening — activates SNS and disrupts melatonin','Cold-to-warm transition drives lymphatic return — the transition is the stimulus']},
+  {id:6,name:'Joint CARs + horse stance',detail:'Before coffee if possible. Primes synovial fluid, wakes proprioceptive system, sets movement tone.',bucket:'vital',band:'postwake',day:'both',short:'5 mins',full:'8 mins',steps:['Neck CARs — slow controlled articular rotations, 3 each direction','Shoulder CARs — one arm at a time, full circle forward and back, 3 each side','Hip CARs — standing, one leg, slow full circle in hip socket, 3 each side','Thoracic rotation — hands behind head, rotate slowly left and right, 5 each side','Ankle circles — 5 each direction each foot','Cat-cow — 5 slow cycles, inhale to extend, exhale to flex','Horse stance — feet 2–2.5x shoulder width, toes out 30–45 degrees','Sink until thighs approach parallel. Hold 2–3 min. Work toward 5 min over time.']},
+  {id:7,name:'Breakfast',detail:'Protein-led, no rush. Fruit till noon phase — low fat, carb dominant. Pamako EVOO is the one exception at low volume.',bucket:'life',band:'postwake',day:'both',short:'',full:'',steps:['Pamako EVOO — drizzle with every meal throughout the day','Methylated Multivitamin — with first food','B Complex — with food, carb metabolism cofactors','B1/Thiamine — same window as B Complex','Taurine — 1–2g with morning carbs','Green Tea Extract — with food','L-Theanine — 200mg alongside matcha or green tea extract','Matcha — one of the two daily, alternate Miyazaki and Uji','Saffron — 30mg with morning food. Not on Methylene Blue days.','Bee Pollen — 1 tsp with fruit','Spore Probiotic — with breakfast']},
+  {id:8,name:'Sunshine / light exposure',detail:'Circadian entrainment — foundational. Affects cortisol rhythm, melatonin timing, sleep onset, mood, testosterone.',bucket:'vital',band:'postwake',day:'both',short:'10 mins',full:'20 mins',steps:['Within 30–60 min of waking — non-negotiable','10–20 min direct outdoor light, eyes open (not staring at sun)','No sunglasses','Overcast Irish skies still deliver adequate lux if you\'re actually outside, not through glass','Combine with morning walk or outdoor breakfast — zero extra time cost']},
+  {id:9,name:'Journalling — morning',detail:'Brief, forward-facing. What\'s the intention for today? What\'s worth noticing? 5–10 min max.',bucket:'flow',band:'postwake',day:'both',short:'5 mins',full:'10 mins',steps:['What is my intention for today?','What\'s worth noticing today?','Keep it brief — longer tends toward rumination not processing','Physical notebook preferred over phone']},
+  {id:10,name:'Gratitude practice',detail:'Distinct from journalling. Three specific things — not generic ones. Specificity is what produces the neurological effect.',bucket:'flow',band:'postwake',day:'both',short:'3 mins',full:'',steps:['Three specific things — not "health, family, life"','Example: "the conversation I had with X yesterday" or "the light on the lake this morning"','Specificity shifts anterior cingulate cortex activity','Reduces default negativity bias over time']},
+  // PRE GYM
+  {id:11,name:'Ancestral Sauna — business tasks',detail:'Focused business work. LEADER application, CORE registration, planning, admin. Keep phone away during this block.',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:'60 mins',steps:['Check research queue for relevant items','Prioritise LEADER application tasks first','CORE registration and company admin second','No social media or email during this block — pure build time']},
+  {id:12,name:'Research session',detail:'One item from the queue. One only. Time-boxed without exception.',bucket:'build',band:'pregym',day:'weekday',short:'30 mins',full:'',steps:['Open research queue app','Pick one item — urgent first','Set a timer for 30 mins','When timer ends, stop regardless of where you are','Log any follow-up items back to queue — do not follow threads now']},
+  {id:13,name:'Pre-training supplements',detail:'30–60 min before training. Carb-primed, performance-focused. No fat supplements.',bucket:'build',band:'pregym',day:'both',short:'',full:'',steps:['Collagen Peptides — 15–20g with small vitamin C source (fruit)','Vital Aminos/EAAs — per label, muscle protein synthesis priming','L-Carnitine Tartrate — 2g alongside small carb snack','Creatine — 3–5g (Nutriest powder at home, Lifeblud capsules on the go)','Tyrosine — 500mg–1g, training days only. Do not combine with B4 same day.','Alpha GPC — 300–500mg, training days only','Berberine — 500mg with pre-training carb snack. 5 days on, 2 off.']},
+  // GYM
+  {id:14,name:'Gravity boots — opening ritual',detail:'Every session, before anything else. Spinal decompression. JNA note: passive hang is the primary use, limit to 2–3 min total inversion.',bucket:'vital',band:'gym',day:'both',short:'3 mins',full:'5 mins',steps:['Hook up, invert slowly','Passive hang — 60–90 sec. Full spinal decompression. Breathe slowly.','Gentle side-to-side sway — 30 sec','Inverted knee raise — 2 x 10, controlled. Core activation, hip flexor lengthening.','Come down slowly — stand for 30 sec before moving on','JNA: keep passive hang as primary. Avoid forceful or extended inverted crunches.']},
+  {id:15,name:'Monday — Posterior chain + pull',detail:'High intensity. The week\'s most important session. Posterior chain priority — this is where anterior dominance gets corrected.',bucket:'build',band:'gym',day:'weekday',short:'',full:'60-75 mins',steps:['HRV check first — 85+ full session, 70–84 reduce load 15–20%, below 70 mobility only','Warm-up: Band pull-aparts 2x20, Face pulls 2x15, Hip CARs, Glute bridge activation 2x15','Trap Bar Deadlift — 4x5 heavy. Progress 5kg when all sets clean.','Weighted Pull-up or Lat Pulldown — 4x6–8','Barbell or Dumbbell Row — 4x8–10','Single Leg RDL — 3x10 each side at current rehab load','Backwards Sled Pull — rehab protocol load x 100m','Accessory: Face pulls 3x20, Rear delt fly 3x15, Good morning 3x12, Nordic curl 3x8','Knee rehab block: TKEs 2x15–20, Spanish squats 2x60s, Step-downs 2x10, Lateral band walks 3x15']},
+  {id:16,name:'Tuesday — Push + skill development',detail:'Medium-high intensity. Push work with deliberate skill blocks. Volume lower than pull volume across the week.',bucket:'build',band:'gym',day:'weekday',short:'',full:'60-75 mins',steps:['HRV check first','Warm-up: Shoulder CARs, Wall slides 2x10, Scapular push-ups 2x12, Band pull-aparts 2x15, Wrist circles 2 min','Overhead Press — 4x6–8','Incline Dumbbell Press — 3x10–12','Weighted Dip — 3x8–10','Handstand skill block — 15 min dedicated practice (see handstand protocol)','Accessory: Cable lateral raise 3x15, Tricep pushdown 3x12, Serratus push-up 3x12']},
+  {id:17,name:'Wednesday — Kettlebell + core + mobility',detail:'Medium intensity. Recovery stimulus, not rest. High movement quality, moderate metabolic load.',bucket:'build',band:'gym',day:'weekday',short:'',full:'60 mins',steps:['HRV check first','Kettlebell complex — 4 rounds, 90 sec rest: KB Swing 15, Single Arm Clean+Press 5 each, Goblet Squat 10, Single Arm Row 8 each, KB Halo 5 each','Turkish Get-Up — 3 each side. Full deliberate progression. Skill practice.','Human flag foundation: Tuck hold 3x max, Side plank+hip raise 3x10, Hanging oblique knee raise 3x10, Dragon flag negative 3x5','Core block — rotate 3: Hollow body 3x30s, Dead bug 3x8, Ab wheel 3x10, Pallof press 3x10, L-sit 3x max, Copenhagen plank 3x20s','Mobility flow: Pancake Phase 1/2, 90/90 hip switches, World\'s greatest stretch, Pigeon 90s each, Thoracic foam roll 2 min']},
+  {id:18,name:'Thursday — Full body + conditioning',detail:'High intensity. Second heavy day. Full body compound focus with conditioning finisher. Primary fat oxidation session.',bucket:'build',band:'gym',day:'weekday',short:'',full:'60-75 mins',steps:['HRV check first','Warm-up: Full joint CARs 5 min, Bike erg 3 min easy','Romanian Deadlift — 4x8 moderate-heavy','Pull-up — 4x max quality reps (stop 2 reps short of failure)','Dumbbell Bench Press — 3x10','Cable or Machine Row — 4x10','Farmer\'s Carry — 3x40m heavy','Hip Thrust — 3x12','Conditioning finisher (pick one): Ski erg 2x500m, Rowing erg 2x500m, Bike erg 8 min zone 3–4, Sled push 6x20m heavy']},
+  {id:19,name:'Friday — Anterior correction + tendon',detail:'Medium intensity. Corrective session. Tendon work is the headline — tissue most people neglect until it breaks.',bucket:'build',band:'gym',day:'weekday',short:'',full:'60-75 mins',steps:['HRV check first','Posterior shoulder block: Face pulls 4x20, Band pull-aparts 4x20, Rear delt fly 3x15, Prone Y-T-W 3x10, Cable external rotation 3x15, Reverse fly 3x15','Arm tendon protocol: Reverse wrist curl 3x15, Wrist roller 3x full, Eccentric bicep curl 3x8 (4–5 sec lower), Eccentric tricep extension 3x8 (4 sec lower), Dead hang 3x30s, Finger extension with band 2x20','Calisthenics skill review: pull-up quality, dip depth, handstand hold time, tuck flag hold time','Assessment not training — do not push to failure']},
+  {id:20,name:'Saturday — Skill + mobility + decompression',detail:'Low intensity. Non-negotiable low day. Adaptation from Mon–Fri consolidates here.',bucket:'build',band:'gym',day:'weekend',short:'',full:'45-60 mins',steps:['Gravity boots — 5 min, longer passive hang today','Handstand play — 20 min. Play not practice. No sets, no reps, no pressure.','Wall handstand entries and holds, cartwheel attempts both directions','Full mobility session: Pancake full Phase 1+2 (10 min), Horse stance 3–5 min, Slavic squat 5 min, Hip 90/90 flow 5 min, Thoracic rotation 5 min, Shoulder+chest opening 5 min','This session feeds everything else. Saturday mobility is what makes Monday safe.']},
+  {id:21,name:'Knee rehab protocol',detail:'Progressive overload gated by next-day response. One progression at a time. Running is last added, first paused.',bucket:'build',band:'gym',day:'both',short:'10 mins',full:'20 mins',steps:['Week 1 — Posterior chain: Single Leg RDL 10–12 reps x2 @ 20kg, Backwards Sled Pull 60–70kg ~100m, Glute Thrusters current load','Week 1 — Stability: Spanish Squats 60s x2, Step-downs bodyweight controlled, TKEs band 15–20 reps x2, Lateral Band Walks 3x15 each','Week 1 — Conditioning: Bike Erg 15–20 min easy, Ski Erg 2km easy no sprint','Decision rule: next-day response determines progression. Same or better → Week 2','Week 2: SLRDL 24kg or 3rd set, Sled 80kg or 2x100m, Spanish squats 3rd set, Step-downs +5–8kg, Copenhagen Planks 3x20–30s','Week 2 running: Walk 3 min / Run 2 min x4 intervals. If flares → pause running only.','Knee flare rule: pause running and deep knee flexion, continue everything else']},
+  // POST GYM
+  {id:22,name:'Post-training nutrition',detail:'Within 30–60 min of finishing. High carb, lean protein, very low fat.',bucket:'recovery',band:'postgym',day:'both',short:'',full:'',steps:['Whey Protein — 25–30g lean protein source','Glutamine — 5g gut lining repair and glycogen synthesis support','Bone Broth — gut-supportive, collagen cofactors, easy protein','Creatine — if not taken pre-training, take here instead','Carbohydrate replenishment — prioritise this window']},
+  {id:23,name:'Post-gym recovery practice',detail:'Transition back to the day. Not stretching for its own sake — active recovery and nervous system downshift.',bucket:'recovery',band:'postgym',day:'both',short:'10 mins',full:'20 mins',steps:['Physiological sigh — 2–3 cycles to begin SNS downshift','Light walk if possible — aids recovery and blood sugar regulation','Foam roll any areas of acute tension — slow, not aggressive','Electrolyte rehydration — replace what was lost']},
+  // FIRST HALF WORK
+  {id:24,name:'Body movement break',detail:'Rotate across breaks. Variety matters more than consistency within them. Every 45–60 mins.',bucket:'vital',band:'firsthalf',day:'weekday',short:'2 mins',full:'5 mins',steps:['Break A (2 min): Stand up, thoracic extension over chair back 10 breaths, shoulder rolls 5 each, physiological sigh 2–3 cycles','Break B (5 min): Hip flexor stretch kneeling lunge 60s each, wall slide 10 reps, bodyweight squat 10 slow, calf raises 15','Break C (5 min): Scapular push-ups 10, dead hang 20–30s, Jefferson curl 5 slow, Slavic squat hold 30–60s','Break D (2 min): Standing — shift weight side to side, slow calf raises continuous, alternate single-leg standing','GTG (greasing the groove): Pick one skill per day — pull-ups 3–4 reps, dips 4–5, push-up variation 5, wall handstand hold 10–15s']},
+  {id:25,name:'Slavic squat — opportunistic',detail:'Whenever you\'d otherwise stand passively — kettle boiling, thinking, on the phone. Target 10+ min accumulated daily.',bucket:'vital',band:'firsthalf',day:'weekday',short:'',full:'',steps:['Heels flat, feet shoulder-width or slightly wider','Hands in prayer or resting on knees','Spine long — not collapsed','Hold as long as comfortable, exit before form breaks','Active variations: thoracic rotations in position, lateral reach, rock weight over toes','Knee note: if medial joint line discomfort, widen stance and reduce depth']},
+  // LUNCH
+  {id:26,name:'Lunch + post-meal walk',detail:'Eat properly, no desk lunch. Walk within 30 min of eating — post-meal walking blunts glucose spike more effectively than same walk an hour later.',bucket:'life',band:'lunch',day:'weekday',short:'',full:'30 mins',steps:['Eat away from desk','No screens during eating if possible','Walk within 30 min of eating — timing matters for glucose response','Lunch supplements: Turmeric + Boswellia with food (needs fat — EVOO handles this), MSM 1–2g, Colostrum with lunch']},
+  {id:27,name:'Miswak — midday oral care',detail:'After lunch antibacterial reset. Mildly alkaline — partially neutralises post-meal acidity.',bucket:'maintenance',band:'lunch',day:'weekday',short:'3 mins',full:'5 mins',steps:['Trim 1cm of bark from the chewing end','Chew exposed end gently until fibres separate — 1–2 min','Soak in water if the stick is dry (softer fibres, less abrasion)','Work fibres along gumline and tooth surfaces at 45 degrees','Systematic: outer, inner, chewing surfaces','Re-trim tip every few uses to expose fresh fibre','No toothpaste needed — stick contains its own antibacterial compounds']},
+  // SECOND HALF
+  {id:28,name:'Meal prep — dinner',detail:'Prep dinner to ensure eating no later than 5pm. Non-negotiable eating window target.',bucket:'life',band:'secondhalf',day:'weekday',short:'20 mins',full:'',steps:['Prep dinner during this window — not after work','Target eating no later than 5pm','Early eating window supports circadian metabolism and sleep quality']},
+  {id:29,name:'Movement break — afternoon',detail:'Same rotation as morning — Break A through D. Keep the body moving through the second half.',bucket:'vital',band:'secondhalf',day:'weekday',short:'2 mins',full:'5 mins',steps:['Same break rotation as morning — A, B, C, or D','Afternoon GTG set if doing a skill day','Slavic squat opportunistically as before']},
+  // POST WORK DECOMPRESS
+  {id:30,name:'Coherence breathwork + Nurosym',detail:'Primary HRV training session. Post-work is highest carry-over to evening HRV readings. tVNS + slow breathing activate the same vagal pathway — additive effect.',bucket:'recovery',band:'decompress',day:'both',short:'5 mins',full:'10 mins',steps:['Attach Nurosym before starting — let it begin working first','Seated or reclined, eyes closed or soft gaze','1 min — normal breathing, let Nurosym begin working','4–8 min — coherence at 5.5 sec in / 5.5 sec out, continuous','No holds, no forcing — the rhythm does the work','If HRV not improving after 3 weeks: extend to 8 min before changing anything else']},
+  {id:31,name:'Meditation',detail:'Stillness — no guided, just presence. Transition out of work mode.',bucket:'flow',band:'decompress',day:'both',short:'10 mins',full:'20 mins',steps:['Sit comfortably, no phone nearby','Close eyes, no agenda','When thoughts arise, let them pass without following','Focus on breath if mind wanders','Even 10 min of breath-anchored meditation daily produces measurable HRV improvement within 4–6 weeks']},
+  {id:32,name:'Fascia release',detail:'Foam rolling or yin yoga — slow and deliberate, not aggressive.',bucket:'recovery',band:'decompress',day:'both',short:'10 mins',full:'25 mins',steps:['Foam roll any areas of chronic tension — slow, 2 min per area','Thoracic spine foam roll — segmental, not rolling','Yin yoga holds — 90 sec minimum per position','Supine spinal twist — 60 sec each side','Pigeon pose — 90 sec each side']},
+  {id:33,name:'Rebounding / qi gong',detail:'Pick by state: flat/foggy → rebounding vigorous. Wired/stressed → Zhan Zhuang. Stiff/sluggish → Eight Pieces. Stuck emotion → spontaneous shaking.',bucket:'vital',band:'decompress',day:'both',short:'5 mins',full:'10 mins',steps:['Rebounding — Health bounce 2 min (feet stay on mat), Twist bounce 1 min, High bounce/jog 1 min, Return to health bounce 1 min','Arm lymph drain while bouncing: raise both arms overhead 30s, let fall, repeat 3–4 times','Zhan Zhuang: feet shoulder-width, knees soft, arms as if embracing tree at chest height, hold 3–5 min','Eight Pieces excerpt: Two Hands Hold Up the Sky 6 reps, Drawing the Bow 6 each side, Punching with Angry Eyes 6 each (morning only)','Spontaneous shaking: gentle bounce, arms hang loose, let whole body shake 2 min, stand still 30 sec after']},
+  {id:34,name:'NuCalm session',detail:'Clinically validated neuroscience system. Post-work decompress is highest-value placement — transitioning from sympathetic to parasympathetic.',bucket:'recovery',band:'decompress',day:'both',short:'20 mins',full:'30 mins',steps:['Apply biosignal disc per NuCalm protocol','Select Rescue or Power Nap track from app','Eye mask on, lie down','20–30 min session — equivalent to 2–4 hours of sleep per their clinical data','Most useful tracks: Rescue (stress recovery) and Power Nap (energy restoration)']},
+  // POST WORK ACTIVE
+  {id:35,name:'Music',detail:'Play, explore, listen deeply — no output goal, pure presence.',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'60 mins',steps:['No phone notifications during this time','No agenda — follow what interests you','Can be playing, producing, or deep listening','The goal is absorption, not output']},
+  {id:36,name:'Reading — fiction',detail:'Narrative immersion produces genuine default mode network activation. Fiction specifically produces strongest cognitive detachment. Physical book before bed.',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'45 mins',steps:['Physical book preferred over screen, especially pre-sleep','Fiction not non-fiction — stronger cognitive detachment effect','Even 20 min before sleep measurably improves sleep onset and reduces rumination','Pairs well with CBD and pre-sleep wind-down']},
+  {id:37,name:'Post-work movement flow',detail:'Not a workout. A practice. Pick one format per session and rotate.',bucket:'vital',band:'active',day:'both',short:'15 mins',full:'20 mins',steps:['Format 1 — Pancake + mobility: Sit in pancake legs wide, rotate torso to each foot 30s, fold forward 60–90s x3, active flexibility phase (engage, fold further 10s x5), 90/90 hip switches, thoracic foam roll, world\'s greatest stretch','Format 2 — Bodyweight strength: Pike push-ups 3x8, Reverse lunges 3x8 each, Single-leg RDL 3x8 bodyweight, Dead hang 2x30s, Hollow body 3x20s, Glute bridge 3x15','Format 3 — Walk + carry: 20 min walk varying terrain, Farmer\'s carry 2x30s each hand if kettlebell available']},
+  {id:38,name:'Social / connection',detail:'In-person social connection is one of the most robust predictors of longevity — stronger than most supplements in this playbook.',bucket:'life',band:'active',day:'both',short:'',full:'',steps:['Quality over frequency','A few hours of genuine connection weekly is more valuable than daily superficial contact','Derryounce or outdoor settings naturally upgrade quality','Voice calls over text — voice carries emotional information that text strips out']},
+  {id:39,name:'Sound healing',detail:'Auditory-vagal pathway activation. Best with intention, not as background noise.',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'30 mins',steps:['Headphones, lying down, eyes closed','Singing bowls, binaural beats, or solfeggio frequencies','20–30 min with full attention — not background noise','Pairs well with post-work decompress or weekend afternoon recovery']},
+  {id:40,name:'Nature / Derryounce',detail:'Attention Restoration Theory — unstructured time in natural environments restores directed attention capacity. Derryounce is an asset most people would envy.',bucket:'flow',band:'active',day:'both',short:'20 mins',full:'60 mins',steps:['No phone or on flight mode','No headphones if possible — just presence','Barefoot where possible — earthing protocol applies','Micro: 20–30 min walk, no agenda','Deep immersion: 2+ hours weekend, sit, observe, let attention wander','Earthing: 5 min minimum barefoot on grass or soil for measurable anti-inflammatory effect']},
+  // WEEKEND DAY
+  {id:41,name:'Sauna session',detail:'4x per week, 20 min at 80–100°C produces cardiovascular adaptations equivalent to moderate exercise. JNA note: approach conservatively on duration and temperature.',bucket:'recovery',band:'day',day:'weekend',short:'20 mins',full:'45 mins',steps:['Start conservative on duration and temperature given JNA history','Stack with cold plunge if available — sauna→cold is the most complete vascular challenge','Electrolyte rehydration immediately after','Post-sauna Magnesium','Don\'t do heroic sessions alone']},
+  {id:42,name:'Cold plunge',detail:'2–3 min at ≤15°C produces documented neurochemical effects. End on cold for alertness, end on warm for recovery and sleep.',bucket:'recovery',band:'day',day:'weekend',short:'2 mins',full:'5 mins',steps:['≤15°C for documented dopamine and noradrenaline effect','2–3 min is sufficient — longer isn\'t meaningfully better','End on cold if goal is alertness, end on warm if goal is recovery/sleep','JNA note: acute vasoconstriction then vasodilatory rebound — be aware, not avoidant','Breathe slowly throughout']},
+  {id:43,name:'Walk outdoors',detail:'Nature, no phone, no agenda — genuine decompression. Derryounce is ideal.',bucket:'life',band:'day',day:'weekend',short:'30 mins',full:'60 mins',steps:['Leave phone at home or on flight mode','No destination required','No podcast or music — just presence','Barefoot where possible for earthing benefit','Post-meal if possible — glucose response benefit']},
+  {id:44,name:'Meet friends',detail:'Protect this. Quality over frequency.',bucket:'life',band:'day',day:'weekend',short:'',full:'',steps:['In-person preferred over digital','Outdoor settings upgrade the quality of interaction','A few hours of genuine connection weekly is the target']},
+  // PRE SLEEP
+  {id:45,name:'Wind-down routine',detail:'Fixed start time, non-negotiable. Same time every night trains the circadian cortisol rhythm more reliably than anything you can take.',bucket:'recovery',band:'presleep',day:'both',short:'',full:'',steps:['Phones down 60 mins before sleep — non-negotiable','Dim all lights','No stimulating content — nothing that creates action items or emotional activation','Same start time every night — consistency is the intervention','Nurosym if not already done in decompress slot','Extended exhale breathwork — 4-7-8 in bed']},
+  {id:46,name:'4-7-8 breathwork',detail:'Do in bed, lights out or near-out. The 7-count hold is the active ingredient — most people rush it.',bucket:'recovery',band:'presleep',day:'both',short:'5 mins',full:'',steps:['Do one physiological sigh first if sleep onset is the issue — clears CO2 and chest tension','Exhale completely through mouth to start','Inhale through nose for 4 counts','Hold for 7 counts — don\'t rush this, it\'s the active ingredient','Exhale through mouth for 8 counts — audible sound helps','That\'s one cycle. 4 cycles to start, build to 8 over time.']},
+  {id:47,name:'Nurosym',detail:'Vagus nerve stimulation — pre-sleep is highest value window for PNS activation. Can also be used in decompress slot.',bucket:'recovery',band:'presleep',day:'both',short:'',full:'30 mins',steps:['Apply device per Nurosym protocol','Combine with dim light, no phone, wind-down environment','Consistent timing matters more than anything else here','If already used in decompress slot — skip or use shorter session']},
+  {id:48,name:'Pelvic floor release',detail:'Reverse kegels and breath-directed release. Building voluntary control and awareness — not strength.',bucket:'maintenance',band:'presleep',day:'both',short:'10 mins',full:'',steps:['Lie down or sit comfortably','Inhale slowly for 5 counts — consciously let the pelvic floor drop and expand (reverse kegel)','Exhale slowly for 5 counts — gentle lift upward (kegel). Don\'t grip hard.','The movement should feel like a natural extension of the breath','10–15 reps','Most men find the exhale-lift easier and the inhale-release harder — that asymmetry is exactly what you\'re correcting','Progress to seated, then standing, then walking once consistent lying down']},
+  {id:49,name:'Supplements — evening stack',detail:'Pre-sleep protocol. Wind-down window. Nothing stimulating.',bucket:'recovery',band:'presleep',day:'both',short:'',full:'',steps:['Glycine — 3–5g in water. Pre-sleep non-negotiable. HRV, sleep depth, collagen synthesis overnight.','Magnesium Bisglycinate capsules — 400mg. Pre-sleep non-negotiable.','Melatonin — 0.5–1mg. Keep dose low — higher doses blunt endogenous production.','CBD Oil — per label. Pairs well with glycine and magnesium.','Lion\'s Mane — 500mg–1g. NGF during sleep consolidation. If lighter sleep or vivid dreams — move to afternoon.','Evening fat-soluble stack (if not taken earlier): Vitamin D3+K2 with fatty snack, Ox Bile, Omega-3, CoQ10+PQQ, Black Seed Oil, MCT C8 Oil']},
+  {id:50,name:'Hair protocol — evening',detail:'Daily: scalp massage + RLT. Weekly: wash + ACV rinse. 10–14 days: clay detox. Twice monthly: conditioning mask.',bucket:'maintenance',band:'presleep',day:'both',short:'5 mins',full:'20 mins',steps:['Daily — Scalp massage 3 min: fingertips only, slow circular pressure, focus front hairline and crown. Do dry before shower.','Upgrade: add few drops rosemary oil diluted in MCT/C8 on non-wash days. Matched minoxidil 2% in RCT for hair count at 6 months.','RLT — 10 min immediately after massage. Part hair 2–3 sections, shift at 5 min. Dry hair only.','1–2x per week: Tallow wash + ACV rinse. Lather tallow on scalp only, 2 min massage, rinse lukewarm, cool finish, ACV 1 tbsp in cup filtered water poured over scalp — do not rinse off.','10–14 days: Clay detox — 1 tbsp clay + 1 tsp ACV + 1 tsp aloe + honey + water. Apply damp scalp 8–10 min max, rinse, cool finish.','Twice monthly: Conditioning mask — 1 egg + 1 tsp honey + 1 tsp MCT oil + 1 drop rosemary. Apply 20 min, rinse cool.']},
+  {id:51,name:'Oral care — evening',detail:'Last thing before sleep. No eating or drinking after except water.',bucket:'maintenance',band:'presleep',day:'both',short:'5 mins',full:'10 mins',steps:['Floss first if not done in morning — before brushing, dislodges interdental debris','Hydroxyapatite toothpaste — soft-bristle brush, 2 min, gentle circular at 45 degrees to gumline','Spit only — no rinse. Let hydroxyapatite sit and remineralise. This is the most underused upgrade in oral care.','Tongue scraping after brushing — 5–7 gentle forward strokes, stainless steel or copper','Nothing to eat or drink after except water','Whitening rules: never on ACV days, always pre-load 2 weeks HA, 48h minimum between sessions, one course every 3–4 months']},
+  {id:52,name:'Pre-sleep floor mobility',detail:'Floor-based, low effort. Not exercise — tissue hydration and nervous system downshift.',bucket:'recovery',band:'presleep',day:'both',short:'5 mins',full:'',steps:['Legs up the wall — 3–5 min. Reverses venous pooling, mild parasympathetic activation. Pair with 4-7-8 breathing.','Supine spinal twist — 60 sec each side','Child\'s pose — 60–90 sec, breathe into the back body']},
+  {id:53,name:'Journalling — evening',detail:'Brief, reflective. What happened? What do I want to carry forward or let go? 5–10 min max.',bucket:'flow',band:'presleep',day:'both',short:'5 mins',full:'',steps:['What happened today worth noting?','What do I want to carry forward?','What do I want to let go of?','Keep it brief — longer tends toward rumination not processing']},
+  // ORAL CARE MORNING
+  {id:54,name:'Oral care — morning',detail:'Sequencing built around ACV interaction. The 30 min buffer before brushing is non-negotiable.',bucket:'maintenance',band:'postwake',day:'both',short:'5 mins',full:'15 mins',steps:['Immediately after ACV — oil pulling 10–15 min: 1 tbsp coconut oil, swish gently, work between teeth, spit in bin not sink, rinse with plain water','Wait 30 min minimum before brushing — enamel rehardening window. Use for CARs, breathwork, supplements.','Hydroxyapatite toothpaste — soft-bristle, 2 min, gentle circular at 45 degrees to gumline','Spit only — no rinse. The no-rinse rule is the single most impactful change in oral care.','Tongue scraping after brushing — 5–7 strokes, stainless steel or copper','Floss morning or evening — pick one, be consistent']},
 ];
 
-function init() {
-  if (accessToken) {
-    document.getElementById('auth-view').style.display = 'none';
-    document.getElementById('main-view').style.display = 'block';
-    findOrCreateFile();
-  } else {
-    document.getElementById('auth-view').style.display = 'block';
-    document.getElementById('main-view').style.display = 'none';
-  }
+function init(){
+  if(accessToken){document.getElementById('auth-view').style.display='none';document.getElementById('main-view').style.display='block';findOrCreateFile();}
+  else{document.getElementById('auth-view').style.display='block';document.getElementById('main-view').style.display='none';}
 }
-
-function saveToken() {
-  const t = document.getElementById('token-input').value.trim();
-  if (!t) return;
-  accessToken = t;
-  localStorage.setItem('myday_token', t);
-  document.getElementById('auth-view').style.display = 'none';
-  document.getElementById('main-view').style.display = 'block';
-  findOrCreateFile();
-}
-
-function setSyncStatus(state, msg) {
-  document.getElementById('sync-dot').className = 'dot' + (state==='syncing'?' syncing':state==='error'?' error':'');
-  document.getElementById('sync-status').textContent = msg;
-}
-
-async function driveRequest(method, path, body, params) {
-  const url = new URL('https://www.googleapis.com' + path);
-  if (params) Object.entries(params).forEach(([k,v]) => url.searchParams.set(k,v));
-  const opts = {method, headers: {Authorization:'Bearer '+accessToken}};
-  if (body && typeof body === 'string') { opts.headers['Content-Type']='application/json'; opts.body=body; }
-  else if (body instanceof FormData) { opts.body=body; }
-  const res = await fetch(url.toString(), opts);
-  if (res.status === 401) { setSyncStatus('error','Token expired — reconnect'); localStorage.removeItem('myday_token'); return null; }
-  if (!res.ok) throw new Error('Drive error '+res.status);
-  if (res.status === 204) return {};
+function saveToken(){const t=document.getElementById('token-input').value.trim();if(!t)return;accessToken=t;localStorage.setItem('myday_token',t);document.getElementById('auth-view').style.display='none';document.getElementById('main-view').style.display='block';findOrCreateFile();}
+function setSyncStatus(state,msg){document.getElementById('sync-dot').className='dot'+(state==='syncing'?' syncing':state==='error'?' error':'');document.getElementById('sync-status').textContent=msg;}
+async function driveRequest(method,path,body,params){
+  const url=new URL('https://www.googleapis.com'+path);
+  if(params)Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+  const opts={method,headers:{Authorization:'Bearer '+accessToken}};
+  if(body&&typeof body==='string'){opts.headers['Content-Type']='application/json';opts.body=body;}
+  else if(body instanceof FormData){opts.body=body;}
+  const res=await fetch(url.toString(),opts);
+  if(res.status===401){setSyncStatus('error','Token expired — reconnect');localStorage.removeItem('myday_token');return null;}
+  if(!res.ok)throw new Error('Drive error '+res.status);
+  if(res.status===204)return{};
   return res.json();
 }
-
-async function findOrCreateFile() {
+async function findOrCreateFile(){
   setSyncStatus('syncing','Looking for your data...');
-  try {
-    const res = await driveRequest('GET','/drive/v3/files',null,{q:`name='${FILE_NAME}' and trashed=false`,spaces:'drive',fields:'files(id,name)'});
-    if (!res) return;
-    if (res.files && res.files.length > 0) { fileId=res.files[0].id; await loadFromDrive(); }
-    else { await createFile(); }
-  } catch(e) { setSyncStatus('error','Connection failed'); }
+  try{
+    const res=await driveRequest('GET','/drive/v3/files',null,{q:`name='${FILE_NAME}' and trashed=false`,spaces:'drive',fields:'files(id,name)'});
+    if(!res)return;
+    if(res.files&&res.files.length>0){fileId=res.files[0].id;await loadFromDrive();}
+    else{await createFile();}
+  }catch(e){setSyncStatus('error','Connection failed');}
 }
-
-async function createFile() {
+async function createFile(){
   setSyncStatus('syncing','Setting up your day...');
-  try {
-    activities = DEFAULT_ACTIVITIES.map(a => ({...a}));
-    const content = JSON.stringify({activities});
-    const form = new FormData();
-    form.append('metadata', new Blob([JSON.stringify({name:FILE_NAME,mimeType:'application/json'})],{type:'application/json'}));
-    form.append('file', new Blob([content],{type:'application/json'}));
-    const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+accessToken},body:form});
-    const data = await res.json();
-    fileId = data.id;
-    ready = true;
-    setSyncStatus('ok','Ready');
-    render();
-  } catch(e) { setSyncStatus('error','Setup failed'); }
+  try{
+    activities=DEFAULT_ACTIVITIES.map(a=>({...a,steps:[...(a.steps||[])]}));
+    const content=JSON.stringify({activities});
+    const form=new FormData();
+    form.append('metadata',new Blob([JSON.stringify({name:FILE_NAME,mimeType:'application/json'})],{type:'application/json'}));
+    form.append('file',new Blob([content],{type:'application/json'}));
+    const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+accessToken},body:form});
+    const data=await res.json();fileId=data.id;ready=true;
+    setSyncStatus('ok','Ready');render();
+  }catch(e){setSyncStatus('error','Setup failed');}
 }
-
-async function loadFromDrive() {
+async function loadFromDrive(){
   setSyncStatus('syncing','Loading...');
-  try {
-    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,{headers:{Authorization:'Bearer '+accessToken}});
-    const data = await res.json();
-    activities = data.activities && data.activities.length > 0 ? data.activities : DEFAULT_ACTIVITIES.map(a=>({...a}));
-    ready = true;
-    setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}));
-    render();
-  } catch(e) { setSyncStatus('error','Load failed'); }
+  try{
+    const res=await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,{headers:{Authorization:'Bearer '+accessToken}});
+    const data=await res.json();
+    activities=data.activities&&data.activities.length>0?data.activities:DEFAULT_ACTIVITIES.map(a=>({...a,steps:[...(a.steps||[])]}));
+    ready=true;setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}));render();
+  }catch(e){setSyncStatus('error','Load failed');}
 }
-
-async function saveToDrive() {
-  if (!fileId||!ready) return;
-  setSyncStatus('syncing','Saving...');
-  try {
+async function saveToDrive(){
+  if(!fileId||!ready)return;setSyncStatus('syncing','Saving...');
+  try{
     await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,{method:'PATCH',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({activities})});
     setSyncStatus('ok','Synced · '+new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'}));
-  } catch(e) { setSyncStatus('error','Save failed'); }
+  }catch(e){setSyncStatus('error','Save failed');}
 }
+function scheduleSave(){clearTimeout(saveTimeout);saveTimeout=setTimeout(saveToDrive,1000);}
+function setDay(d){currentDay=d;document.getElementById('btn-weekday').classList.toggle('active',d==='weekday');document.getElementById('btn-weekend').classList.toggle('active',d==='weekend');render();}
 
-function scheduleSave() { clearTimeout(saveTimeout); saveTimeout=setTimeout(saveToDrive,1000); }
-
-function setDay(d) {
-  currentDay = d;
-  document.getElementById('btn-weekday').classList.toggle('active',d==='weekday');
-  document.getElementById('btn-weekend').classList.toggle('active',d==='weekend');
-  render();
-}
-
-function render() {
-  const bands = currentDay==='weekday' ? WEEKDAY_BANDS : WEEKEND_BANDS;
-  const container = document.getElementById('bands');
-  container.innerHTML = bands.map(band => {
-    const bandActivities = activities.filter(a => a.band===band.id && (a.day==='both'||(a.day==='weekday'&&currentDay==='weekday')||(a.day==='weekend'&&currentDay==='weekend')));
-    const byBucket = {};
-    BUCKETS.forEach(b => { byBucket[b] = bandActivities.filter(a=>a.bucket===b); });
-    const hasAny = bandActivities.length > 0;
-    const bucketsHTML = BUCKETS.map(b => {
-      const acts = byBucket[b];
-      if (!acts.length) return '';
-      return `<div class="bucket ${b}">
-        <div class="bucket-header">
-          <div class="bucket-dot"></div>
-          <div class="bucket-name">${BUCKET_LABELS[b]}</div>
-        </div>
-        <div class="bucket-items">
-          ${acts.map(a => `
-            <div class="activity" onclick="toggleActivity(${a.id})" id="act-${a.id}">
-              <div class="activity-name">${esc(a.name)}</div>
-              ${(a.short||a.full)?`<div class="activity-modes">
-                ${a.short?`<span class="mode">${esc(a.short)}</span>`:''}
-                ${a.full?`<span class="mode">${esc(a.full)}</span>`:''}
-              </div>`:''}
-              ${a.detail?`<div class="activity-detail"><p>${esc(a.detail)}</p><div style="margin-top:8px;display:flex;gap:6px"><button onclick="event.stopPropagation();openEdit(${a.id})" style="font-size:11px;padding:4px 10px;border:0.5px solid var(--border2);border-radius:20px;background:transparent;color:var(--text2);cursor:pointer;font-family:inherit">Edit</button><button onclick="event.stopPropagation();deleteActivity(${a.id})" style="font-size:11px;padding:4px 10px;border:0.5px solid var(--border2);border-radius:20px;background:transparent;color:var(--recovery);cursor:pointer;font-family:inherit">Remove</button></div></div>`:''}
-            </div>`).join('')}
+function render(){
+  const bands=currentDay==='weekday'?WEEKDAY_BANDS:WEEKEND_BANDS;
+  document.getElementById('bands').innerHTML=bands.map(band=>{
+    const bandActs=activities.filter(a=>a.band===band.id&&(a.day==='both'||(a.day==='weekday'&&currentDay==='weekday')||(a.day==='weekend'&&currentDay==='weekend')));
+    const byBucket={};BUCKETS.forEach(b=>{byBucket[b]=bandActs.filter(a=>a.bucket===b);});
+    const bucketsHTML=BUCKETS.map(b=>{
+      const acts=byBucket[b];if(!acts.length)return'';
+      return`<div class="bucket ${b}">
+        <div class="bucket-header"><div class="bucket-dot"></div><div class="bucket-name">${BUCKET_LABELS[b]}</div></div>
+        <div class="bucket-items">${acts.map(a=>`
+          <div class="activity" id="act-${a.id}" onclick="openDetail(${a.id})">
+            <div class="activity-name">${esc(a.name)}</div>
+            ${(a.short||a.full)?`<div class="activity-modes">${a.short?`<span class="mode">${esc(a.short)}</span>`:''}${a.full?`<span class="mode">${esc(a.full)}</span>`:''}</div>`:''}
+          </div>`).join('')}
         </div>
       </div>`;
     }).join('');
-
-    return `<div class="band">
-      <div class="band-header">
-        <span class="band-name">${band.name}</span>
-        <span class="band-hint">${band.hint}</span>
-      </div>
-      <div class="buckets-grid">${hasAny ? bucketsHTML : '<p style="font-size:13px;color:var(--text3);padding:4px 0">Nothing here yet — add activities with +</p>'}</div>
+    return`<div class="band">
+      <div class="band-header"><span class="band-name">${band.name}</span><span class="band-hint">${band.hint}</span></div>
+      <div class="buckets-grid">${bandActs.length?bucketsHTML:'<p style="font-size:13px;color:var(--text3);padding:4px 0">Nothing here — tap + to add</p>'}</div>
     </div>`;
   }).join('');
 }
 
-function toggleActivity(id) {
-  const el = document.getElementById('act-'+id);
-  if (!el) return;
-  el.classList.toggle('expanded');
+function openDetail(id){
+  const a=activities.find(x=>x.id===id);if(!a)return;
+  document.getElementById('detail-name').textContent=a.name;
+  const body=document.getElementById('detail-body');
+  body.innerHTML=`
+    <div class="detail-section">
+      <div class="detail-label">Bucket</div>
+      <span style="display:inline-block;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;background:var(--${a.bucket}-bg);color:var(--${a.bucket});border:0.5px solid var(--${a.bucket}-border)">${BUCKET_LABELS[a.bucket]}</span>
+    </div>
+    ${(a.short||a.full)?`<div class="detail-section">
+      <div class="detail-label">Modes</div>
+      <div class="modes-row">
+        ${a.short?`<span class="mode-pill ${a.bucket}">Short — ${esc(a.short)}</span>`:''}
+        ${a.full?`<span class="mode-pill ${a.bucket}">Full — ${esc(a.full)}</span>`:''}
+      </div>
+    </div>`:''}
+    ${a.detail?`<div class="detail-section"><div class="detail-label">About</div><div class="detail-content">${esc(a.detail)}</div></div>`:''}
+    ${a.steps&&a.steps.length?`<div class="detail-section"><div class="detail-label">Steps / Notes</div>${a.steps.map((s,i)=>`<div class="detail-step"><div class="step-num">${i+1}</div><div class="step-content">${esc(s)}</div></div>`).join('')}</div>`:''}
+    <div class="detail-section" style="display:flex;gap:8px;padding-top:8px">
+      <button onclick="closeDetail();openEdit(${a.id})" style="flex:1;padding:11px;font-size:13px;font-weight:500;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit">Edit</button>
+      <button onclick="closeDetail();deleteActivity(${a.id})" style="flex:1;padding:11px;font-size:13px;font-weight:500;border:0.5px solid var(--recovery-border);border-radius:var(--radius-sm);background:transparent;color:var(--recovery);cursor:pointer;font-family:inherit">Remove</button>
+    </div>`;
+  document.getElementById('detail-overlay').classList.add('open');
 }
-
-function openAdd() {
-  editingId = null;
-  document.getElementById('panel-title').textContent = 'Add activity';
-  document.getElementById('e-name').value = '';
-  document.getElementById('e-detail').value = '';
-  document.getElementById('e-short').value = '';
-  document.getElementById('e-full').value = '';
-  document.getElementById('e-bucket').value = 'vital';
-  document.getElementById('e-day').value = 'both';
-  document.getElementById('e-band').value = 'postwake';
+function closeDetail(){document.getElementById('detail-overlay').classList.remove('open');}
+function openAdd(){
+  editingId=null;document.getElementById('panel-title').textContent='Add activity';
+  ['e-name','e-detail','e-steps','e-short','e-full'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('e-bucket').value='vital';document.getElementById('e-day').value='both';document.getElementById('e-band').value='postwake';
   document.getElementById('edit-panel').classList.add('open');
 }
-
-function openEdit(id) {
-  const a = activities.find(x=>x.id===id);
-  if (!a) return;
-  editingId = id;
-  document.getElementById('panel-title').textContent = 'Edit activity';
-  document.getElementById('e-name').value = a.name;
-  document.getElementById('e-detail').value = a.detail||'';
-  document.getElementById('e-short').value = a.short||'';
-  document.getElementById('e-full').value = a.full||'';
-  document.getElementById('e-bucket').value = a.bucket;
-  document.getElementById('e-day').value = a.day;
-  document.getElementById('e-band').value = a.band;
+function openEdit(id){
+  const a=activities.find(x=>x.id===id);if(!a)return;
+  editingId=id;document.getElementById('panel-title').textContent='Edit activity';
+  document.getElementById('e-name').value=a.name;document.getElementById('e-detail').value=a.detail||'';
+  document.getElementById('e-steps').value=(a.steps||[]).join('\n');
+  document.getElementById('e-short').value=a.short||'';document.getElementById('e-full').value=a.full||'';
+  document.getElementById('e-bucket').value=a.bucket;document.getElementById('e-day').value=a.day;document.getElementById('e-band').value=a.band;
   document.getElementById('edit-panel').classList.add('open');
 }
-
-function closePanel() { document.getElementById('edit-panel').classList.remove('open'); }
-
-function saveActivity() {
-  const name = document.getElementById('e-name').value.trim();
-  if (!name) return;
-  const data = {
-    name, detail:document.getElementById('e-detail').value.trim(),
-    bucket:document.getElementById('e-bucket').value,
-    day:document.getElementById('e-day').value,
-    band:document.getElementById('e-band').value,
-    short:document.getElementById('e-short').value.trim(),
-    full:document.getElementById('e-full').value.trim()
-  };
-  if (editingId) {
-    const idx = activities.findIndex(a=>a.id===editingId);
-    if (idx>-1) activities[idx] = {...activities[idx],...data};
-  } else {
-    activities.push({id:Date.now(),...data});
-  }
-  closePanel();
-  render();
-  showToast(editingId?'Updated':'Added');
-  scheduleSave();
+function closePanel(){document.getElementById('edit-panel').classList.remove('open');}
+function saveActivity(){
+  const name=document.getElementById('e-name').value.trim();if(!name)return;
+  const steps=document.getElementById('e-steps').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const data={name,detail:document.getElementById('e-detail').value.trim(),steps,bucket:document.getElementById('e-bucket').value,day:document.getElementById('e-day').value,band:document.getElementById('e-band').value,short:document.getElementById('e-short').value.trim(),full:document.getElementById('e-full').value.trim()};
+  if(editingId){const idx=activities.findIndex(a=>a.id===editingId);if(idx>-1)activities[idx]={...activities[idx],...data};}
+  else{activities.push({id:Date.now(),...data});}
+  closePanel();render();showToast(editingId?'Updated':'Added');scheduleSave();
 }
-
-function deleteActivity(id) {
-  activities = activities.filter(a=>a.id!==id);
-  render();
-  showToast('Removed');
-  scheduleSave();
+function deleteActivity(id){
+  if(!confirm('Remove this activity?'))return;
+  activities=activities.filter(a=>a.id!==id);render();showToast('Removed');scheduleSave();
 }
-
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
-
 init();
 </script>
 </body>
